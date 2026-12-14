@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>آلة حاسبة</title>
+<style>
+  body {
+    background-color: #f0f0f0;
+    font-family: Arial;
+    text-align: center;
+  }
+  h1 {
+    color: #333;
+  }
+  .calculator {
+    background-color: white;
+    width: 280px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #aaa;
+  }
+  #display {
+    width: 90%;
+    height: 40px;
+    font-size: 22px;
+    text-align: left;
+    margin-bottom: 15px;
+    padding: 5px;
+  }
+  button {
+    width: 55px;
+    height: 55px;
+    font-size: 20px;
+    margin: 4px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #e0e0e0;
+  }
+  button:hover {
+    background-color: #ccc;
+  }
+  .op {
+    background-color: orange;
+    color: white;
+  }
+  .equal {
+    background-color: green;
+    color: white;
+    width: 120px;
+  }
+  .clear {
+    background-color: red;
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<h1>آلة حاسبة</h1>
+<p>عمل الطالبة: الشيماء نصر الدين خلف</p>
+
+<div class="calculator">
+  <input type="text" id="display" readonly>
+
+  <br>
+  <button class="clear" onclick="clearDisplay()">C</button>
+  <button onclick="deleteLast()">⌫</button>
+  <button onclick="addToDisplay('%')">%</button>
+  <button class="op" onclick="addToDisplay('/')">÷</button>
+
+  <br>
+  <button onclick="addToDisplay('7')">7</button>
+  <button onclick="addToDisplay('8')">8</button>
+  <button onclick="addToDisplay('9')">9</button>
+  <button class="op" onclick="addToDisplay('*')">×</button>
+
+  <br>
+  <button onclick="addToDisplay('4')">4</button>
+  <button onclick="addToDisplay('5')">5</button>
+  <button onclick="addToDisplay('6')">6</button>
+  <button class="op" onclick="addToDisplay('-')">-</button>
+
+  <br>
+  <button onclick="addToDisplay('1')">1</button>
+  <button onclick="addToDisplay('2')">2</button>
+  <button onclick="addToDisplay('3')">3</button>
+  <button class="op" onclick="addToDisplay('+')">+</button>
+
+  <br>
+  <button onclick="addToDisplay('0')">0</button>
+  <button onclick="addToDisplay('.')">.</button>
+  <button class="equal" onclick="calculate()">=</button>
+</div>
+
+<script>
+  // جلب صندوق العرض
+  var display = document.getElementById("display");
+
+  // اضافة رقم او اشارة
+  function addToDisplay(value) {
+    display.value = display.value + value;
+  }
+
+  // مسح الكل
+  function clearDisplay() {
+    display.value = "";
+  }
+
+  // حذف اخر رقم
+  function deleteLast() {
+    display.value = display.value.slice(0, -1);
+  }
+
+  // حساب النتيجة
+  function calculate() {
+    try {
+      display.value = eval(display.value);
+    } catch {
+      display.value = "خطأ";
+    }
+  }
+</script>
+
+</body>
+</html>
